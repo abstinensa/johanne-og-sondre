@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; style-src 'sha256-j8ApI0hRrkHtxfnB8BMVvHPI4PSXZ+3VuBzqpz4URlI='; script-src 'sha256-jN5VP6HCw2j6FF/5iD6p1lfmN7E5NyxW6em50xRmpC8=' 'sha256-WpECS2rNb1/9eBW8IuWO/OXo1c2sE2l/zUuTIoDRepE='">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Bryllupet til Johanne og Sondre – 29. mai 2027">
   <title>Johanne &amp; Sondre – 29. mai 2027</title>
   <style>
@@ -44,15 +46,13 @@
     footer::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.15) 8%,rgba(0,0,0,.48) 20%,rgba(0,0,0,.82) 32%,#000 42%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.15) 8%,rgba(0,0,0,.48) 20%,rgba(0,0,0,.82) 32%,#000 42%)}
     .footer-text{position:relative;width:min(520px,calc(100% - 30px));padding:28px 12px;transform:translateY(7%);text-shadow:0 1px 10px rgba(255,255,255,.95)}
     footer h2{font-size:clamp(2rem,5vw,3.35rem);margin-bottom:14px;font-style:italic;font-weight:400}
-    .contact{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:14px}
-    .contact a,.contact a:link,.contact a:visited,.contact a:hover,.contact a:active,.contact a:focus{display:inline-block;margin:0;color:var(--ink);font-weight:700;text-decoration:none}
     .toastmasters{display:grid;justify-items:start;gap:18px;margin-top:16px}
     .toastmasters p{margin:0;font-weight:700}
     .toastmasters a,.toastmasters a:link,.toastmasters a:visited,.toastmasters a:hover,.toastmasters a:active,.toastmasters a:focus{color:var(--ink);font-weight:700;text-decoration:none}
     @media(max-width:600px){
       body{font-size:16px}.hero{min-height:590px}.hero::before{background-position:center center}.hero::after{background:linear-gradient(to bottom,transparent 50%,rgba(246,240,231,.2) 66%,var(--paper) 97%)}
       main{width:min(100% - 22px,920px);padding-top:38px}.card{border-radius:18px;padding:24px 20px}.place-links{display:grid}.button{width:100%}.jump-inner{justify-content:flex-start;padding-inline:11px}
-      footer{min-height:clamp(370px,96vw,470px);padding:56px 8px 38px}footer::before{background-position:center;background-size:100% auto;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.15) 8%,rgba(0,0,0,.5) 19%,rgba(0,0,0,.84) 29%,#000 39%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.15) 8%,rgba(0,0,0,.5) 19%,rgba(0,0,0,.84) 29%,#000 39%)}footer::after{background:linear-gradient(to bottom,var(--paper) 0,rgba(246,240,231,.8) 9%,rgba(246,240,231,.3) 22%,transparent 35%,transparent 84%,var(--paper) 100%),radial-gradient(ellipse at center,rgba(255,250,243,.96) 0%,rgba(255,250,243,.88) 28%,rgba(255,250,243,.5) 44%,rgba(255,250,243,.1) 60%,transparent 70%)}.footer-text{width:62%;padding:18px 0;transform:translateY(4%)}footer h2{font-size:clamp(1.55rem,7vw,2.15rem);line-height:1.05}.footer-text>p{font-size:.82rem;line-height:1.4}.contact{gap:12px}.contact a{font-size:.78rem}
+      footer{min-height:clamp(370px,96vw,470px);padding:56px 8px 38px}footer::before{background-position:center;background-size:100% auto;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.15) 8%,rgba(0,0,0,.5) 19%,rgba(0,0,0,.84) 29%,#000 39%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.15) 8%,rgba(0,0,0,.5) 19%,rgba(0,0,0,.84) 29%,#000 39%)}footer::after{background:linear-gradient(to bottom,var(--paper) 0,rgba(246,240,231,.8) 9%,rgba(246,240,231,.3) 22%,transparent 35%,transparent 84%,var(--paper) 100%),radial-gradient(ellipse at center,rgba(255,250,243,.96) 0%,rgba(255,250,243,.88) 28%,rgba(255,250,243,.5) 44%,rgba(255,250,243,.1) 60%,transparent 70%)}.footer-text{width:62%;padding:18px 0;transform:translateY(4%)}footer h2{font-size:clamp(1.55rem,7vw,2.15rem);line-height:1.05}.footer-text>p{font-size:.82rem;line-height:1.4}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     /* Passordskjerm */
@@ -134,6 +134,7 @@
     }
     .password-submit:hover{transform:translateY(-1px)}
     .password-submit:active{transform:translateY(0)}
+    .password-form input:disabled,.password-submit:disabled{opacity:.6;cursor:not-allowed}
     .password-error{min-height:26px;margin:2px 0 0!important;color:#8b352d!important;font-size:.98rem;font-weight:700;text-align:center}
     .password-hint{margin:18px 0 0!important;font-size:.88rem;color:#5b554e!important;opacity:1}
     .password-card.shake{animation:password-shake .32s ease}
@@ -181,18 +182,20 @@
     <section class="card" id="svar"><h2>Kommer du/dere?</h2><p>Gi beskjed innen 15. januar 2027 om du/dere kommer. Oppgi gjerne eventuelle allergier sammen med svaret.</p><p><strong>Alle må svare hver for seg – også par</strong>, slik at vi får med navn og allergier for hver enkelt.</p><div class="place-links"><a class="button" id="svar-lenke" href="https://docs.google.com/forms/d/e/1FAIpQLSfOxtejM1LbCJMZxSYofM3igaOGuRa6IF54xdsDBa3XXSmABw/viewform">Svar på invitasjon</a></div></section>
     <p class="intro">Vi gifter oss! Håper du/dere har lyst til å feire dagen sammen med oss!</p>
     <p class="date">Lørdag 29. mai 2027</p>
-    <section class="card" id="vielse"><h2>Vielse</h2><p>Vielsen finner sted kl. 14.30 i Vålerenga kirke.</p><div class="place-links"><a class="button secondary" href="https://www.google.com/maps/search/?api=1&query=V%C3%A5lerenga+kirke+Oslo" target="_blank" rel="noopener">Åpne Vålerenga kirke i kart</a></div></section>
-    <section class="card" id="fest"><h2>Middag &amp; fest</h2><p>Etter vielsen blir det middag og fest på Kruttverket.</p><div class="place-links"><a class="button secondary" href="https://www.google.com/maps/search/?api=1&query=Kruttverket+Oslo" target="_blank" rel="noopener">Åpne Kruttverket i kart</a></div></section>
+    <section class="card" id="vielse"><h2>Vielse</h2><p>Vielsen finner sted kl. 14.30 i Vålerenga kirke.</p><div class="place-links"><a class="button secondary" href="https://www.google.com/maps/search/?api=1&query=V%C3%A5lerenga+kirke+Oslo" target="_blank" rel="noopener noreferrer">Åpne Vålerenga kirke i kart</a></div></section>
+    <section class="card" id="fest"><h2>Middag &amp; fest</h2><p>Etter vielsen blir det middag og fest på Kruttverket.</p><div class="place-links"><a class="button secondary" href="https://www.google.com/maps/search/?api=1&query=Kruttverket+Oslo" target="_blank" rel="noopener noreferrer">Åpne Kruttverket i kart</a></div></section>
     <section class="card" id="antrekk"><h2>Antrekk</h2><p>Pent antrekk. Ta på noe du føler deg fin og festklar i!</p></section>
     <section class="card" id="gaver"><h2>Gaver</h2><p>Det viktigste for oss er å få feire dagen sammen med dere. Dersom dere likevel ønsker å gi oss en gave, setter vi stor pris på et bidrag til bryllupsreisen vår.</p></section>
     <section class="card" id="transport"><h2>Transport</h2><p>Vi ordner transport fra kirken til festlokalet – huk av i svarskjemaet dersom du ikke vil ha transport.</p><p>Det er ca. 20 minutter å gå mellom Vålerenga kirke og Kruttverket. Dersom man kjører selv, gjelder gateparkering.</p><p>Det finnes flere kollektive alternativer både til vielsen og hjem fra festen. Se Ruter eller Google Maps for å finne reisen som passer best.</p></section>
-    <section class="card" id="toastmaster"><h2>Toastmaster</h2><p>Ønsker du å holde tale, bidra med et innslag eller har du noe annet du ønsker å koordinere til festen? Ta gjerne kontakt med våre toastmastere Andreas eller Espen.</p><div class="toastmasters"><p><strong>Andreas Ervik Asbjørnsen</strong><br><a href="tel:+4745248933">452 48 933</a></p><p><strong>Espen Høegh Sørum</strong><br><a href="tel:+4745665335">456 65 335</a></p></div><p>Ring eller send SMS direkte til toastmasterne.</p></section>
+    <section class="card" id="toastmaster"><h2>Toastmaster</h2><p>Ønsker du å holde tale, bidra med et innslag eller har du noe annet du ønsker å koordinere til festen? Ta gjerne kontakt med våre toastmastere Andreas eller Espen.</p><div class="toastmasters"><p><strong>Andreas Ervik Asbjørnsen</strong></p><p><strong>Espen Høegh Sørum</strong></p></div><p>Kontaktinformasjon får du på SMS eller e-post fra oss.</p></section>
   </main>
-  <footer><div class="footer-text"><h2>Hilsen Johanne &amp; Sondre</h2><p>Ta gjerne kontakt med oss dersom du lurer på noe.</p><div class="contact"><span><strong>Johanne:</strong> <a href="tel:+4747816201">478 16 201</a></span><span><strong>Sondre:</strong> <a href="tel:+4795167282">951 67 282</a></span></div></div></footer>
+  <footer><div class="footer-text"><h2>Hilsen Johanne &amp; Sondre</h2><p>Ta gjerne kontakt med oss dersom du lurer på noe.</p></div></footer>
   <script>
     document.querySelectorAll('.jump a[href^="#"]').forEach(function (link) {
       link.addEventListener('click', function (event) {
-        var target = document.querySelector(link.getAttribute('href'));
+        var href = link.getAttribute('href') || '';
+        if (!/^#[A-Za-z][\w-]*$/.test(href)) return;
+        var target = document.querySelector(href);
         if (!target) return;
         event.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -202,10 +205,20 @@
     var svarLenke = document.getElementById('svar-lenke');
     if (svarLenke && window.location.search) {
       var dest = new URL(svarLenke.href);
+      var forwarded = 0;
       new URLSearchParams(window.location.search).forEach(function (value, key) {
-        if (!dest.searchParams.has(key)) dest.searchParams.append(key, value);
+        if (forwarded >= 8) return;
+        if (!/^[A-Za-z][A-Za-z0-9_.-]{0,40}$/.test(key)) return;
+        if (value.length < 1 || value.length > 120) return;
+        if (/[:<>"'`\\]|\/\//.test(value)) return;
+        if (/^(redirect|url|uri|continue|next|return|host|protocol)$/i.test(key)) return;
+        if (dest.searchParams.has(key)) return;
+        dest.searchParams.append(key, value);
+        forwarded += 1;
       });
-      svarLenke.href = dest.toString();
+      if (dest.origin === 'https://docs.google.com' && dest.pathname.indexOf('/forms/') !== -1) {
+        svarLenke.href = dest.toString();
+      }
     }
   </script>
 
@@ -218,15 +231,19 @@
       var error = document.getElementById('password-error');
       var card = document.getElementById('password-card');
       var toggle = document.getElementById('toggle-password');
-      // Client-side gating is only obscurity.
       var ACCESS_KEY = 'wedding-access';
-      var SITE_SALT = 'johanne-og-sondre-gate';
-      var PASSORD_HASH = 'b0f7ff460d18f46692f9b3a0af103e0fa139681428d6f2d487671a564937ad40';
+      var SITE_SALT = '__WEDDING_GATE_SALT__';
+      var PASSORD_HASH = '__WEDDING_GATE_SHA256__';
+      var gateReady = /^[a-f0-9]{32}$/.test(SITE_SALT) && /^[a-f0-9]{64}$/.test(PASSORD_HASH);
 
       function unlockPage() {
         body.classList.remove('locked');
         try { sessionStorage.setItem(ACCESS_KEY, 'granted'); } catch (e) {}
         window.scrollTo(0, 0);
+      }
+
+      function showError(message) {
+        if (error) error.textContent = message;
       }
 
       function sha256Hex(text) {
@@ -245,8 +262,17 @@
         }
       }
 
+      if (!gateReady) {
+        showError('Passordporten er ikke satt opp. Prøv igjen senere.');
+        if (input) input.disabled = true;
+        if (form) {
+          var submitButton = form.querySelector('button[type="submit"]');
+          if (submitButton) submitButton.disabled = true;
+        }
+      }
+
       try {
-        if (sessionStorage.getItem(ACCESS_KEY) === 'granted') {
+        if (gateReady && sessionStorage.getItem(ACCESS_KEY) === 'granted') {
           unlockPage();
         }
       } catch (e) {}
@@ -264,14 +290,18 @@
       if (form && input) {
         form.addEventListener('submit', function (event) {
           event.preventDefault();
+          if (!gateReady) {
+            showError('Passordporten er ikke satt opp. Prøv igjen senere.');
+            return;
+          }
           var candidate = input.value.trim().toLowerCase();
           sha256Hex(SITE_SALT + candidate).then(function (hash) {
             if (hash === PASSORD_HASH) {
-              error.textContent = '';
+              showError('');
               unlockPage();
               return;
             }
-            error.textContent = 'Feil passord. Prøv igjen.';
+            showError('Feil passord. Prøv igjen.');
             input.select();
             if (card) {
               card.classList.remove('shake');
@@ -279,7 +309,7 @@
               card.classList.add('shake');
             }
           }).catch(function () {
-            error.textContent = 'Feil passord. Prøv igjen.';
+            showError('Feil passord. Prøv igjen.');
           });
         });
       }

@@ -1,0 +1,8 @@
+title = "johanne-og-sondre"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Denylist of already-published gate verifiers. Not a live credential."
+paths = ['''scripts/compromised-gate-hashes\.txt''']

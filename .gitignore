@@ -1,0 +1,7 @@
+# Local secrets. The guest-gate password belongs in the environment only.
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc
