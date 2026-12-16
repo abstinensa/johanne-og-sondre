@@ -1,0 +1,4 @@
+# SHA-256 guest-gate verifiers already published in this repository.
+# scripts/security-scan.py rejects these everywhere except this file.
+# Generating a new verifier: python3 scripts/set-gate-hash.py
+b0f7ff460d18f46692f9b3a0af103e0fa139681428d6f2d487671a564937ad40
